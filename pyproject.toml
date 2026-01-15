@@ -1,15 +1,15 @@
 [build-system]
-requires = ["uv-build"]
-build-backend = "uv_build"
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
 
 [project]
-name = "cml-mcp"
+name = "iflow-mcp-xorrkaz-cml"
 version = "0.21.3"
 license = "BSD-2-Clause AND LicenseRef-Proprietary"
 license-files = ["LICENSE", "CISCO_LICENSE.md"]
 authors = [{ name = "Joe Clarke", email = "jclarke@cisco.com" }]
 description = "Cisco Modeling Labs (CML) MCP Server"
-requires-python = ">=3.12,<4.0"
+requires-python = ">=3.11,<4.0"
 readme = "README.md"
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -29,11 +29,14 @@ optional-dependencies = { "pyats" = [
 ] }
 
 [project.scripts]
-cml-mcp = "cml_mcp.__main__:main"
+iflow-mcp-xorrkaz-cml = "cml_mcp.__main__:main"
 
 [project.urls]
 Homepage = "https://github.com/xorrkaz/cml-mcp"
 Issues = "https://github.com/xorrkaz/cml-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.black]
 line-length = 140
@@ -45,9 +48,6 @@ line_length = 140
 [tool.flake8]
 max-line-length = 140
 extend-ignore = ["E203", "W503"]
-
-[tool.uv.sources]
-cml-mcp = { workspace = true }
 
 [dependency-groups]
 dev = [

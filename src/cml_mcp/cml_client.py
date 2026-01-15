@@ -67,8 +67,17 @@ class CMLClient(object):
 
         self.base_url = host.rstrip("/")
         self.api_base = f"{self.base_url}/api/v0"
-        self.vclient = virl2_client.ClientLibrary(host, username, password, ssl_verify=verify_ssl)
+        self._vclient = None  # 延迟初始化
         self.client = httpx.AsyncClient(verify=verify_ssl, timeout=API_TIMEOUT)
+
+    @property
+    def vclient(self):
+        """延迟初始化vclient，避免在初始化时就连接到CML服务器"""
+        if self._vclient is None:
+            self._vclient = virl2_client.ClientLibrary(
+                self.base_url, self.username, self.password, ssl_verify=self.verify_ssl
+            )
+        return self._vclient
 
     @property
     def token(self) -> str | None:
